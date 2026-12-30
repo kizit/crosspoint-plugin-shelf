@@ -5,8 +5,24 @@
 <title>CrossPoint plugin shelf</title>
 <meta name="claude:search" content="A browsable gallery of community plugins for CrossPoint e-reader firmware. Pick your reader to see what should work on it, search and filter, then open a plugin for screenshots, what it needs and its GitHub page. Also compares the readers that run CrossPoint. Looks like a shelf of small e-ink screens. Also a plugin directory, catalog or app store.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap">
+<meta name="description" content="Browse community plugins for CrossPoint e-readers, with screenshots, what each one needs, and whether it should work on your reader.">
+<link rel="canonical" href="https://kizit.github.io/crosspoint-plugin-shelf/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kizit.github.io/crosspoint-plugin-shelf/">
+<meta property="og:title" content="CrossPoint plugin shelf">
+<meta property="og:description" content="Browse community plugins for CrossPoint e-readers, with screenshots, what each one needs, and whether it should work on your reader.">
+<meta property="og:image" content="https://kizit.github.io/crosspoint-plugin-shelf/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CrossPoint plugins, beside e-readers showing plugin screens">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 600; font-stretch: 100%; font-display: swap; src: url(fonts/instrument-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Instrument Sans'; font-style: normal; font-weight: 400 600; font-stretch: 100%; font-display: swap; src: url(fonts/instrument-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(fonts/literata-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(fonts/literata-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root{color-scheme:light dark;--bg:light-dark(#d9dbd8,#151617);--panel:light-dark(#f4f5f2,#222426);--ink:light-dark(#141515,#f0f1ee);--soft:light-dark(#4d5150,#a9adaa);--line:light-dark(#b3b7b3,#3c3f41);--blue:light-dark(#1c37e0,#93a4ff);--onblue:light-dark(#fff,#10132b);--case:light-dark(#2a2c2d,#050606);--paper:#eceeea;--print:#191a1a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -78,7 +94,7 @@ dt{font-size:14px;color:var(--soft)}dd{margin:2px 0 0;overflow-wrap:anywhere}
 .x{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;background:var(--panel);padding:8px 12px}
 .x button{min-height:44px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:600;border-radius:8px}
 footer{background:var(--case);color:#e7e9e5;padding-block:36px}
-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:24px 36px}
 footer h2{font-size:20px;margin-bottom:8px}footer p{font-size:15px;max-width:60ch}footer a{color:#b3bfff}
 @media(max-width:820px){.stack thead{display:none}.stack tr{display:grid;padding:12px 4px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 12px}.stack td{display:flex;gap:12px}.stack td::before{content:attr(data-l);flex:0 0 8em;color:var(--soft)}.stack tbody th{font-size:18px}}
 @media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr);height:auto;padding-top:32px;gap:26px}.wall{height:190px;scale:1.05}select{flex:1 1 140px}dialog{border-radius:0;max-height:100dvh;height:100dvh}dl{grid-template-columns:minmax(0,1fr)}.shots img{height:min(46dvh,400px)}}
@@ -111,8 +127,9 @@ footer h2{font-size:20px;margin-bottom:8px}footer p{font-size:15px;max-width:60c
 </section></main>
 <footer><div class="wrap">
   <div><h2>Installing one</h2><p>On the reader, turn on Settings → Connectivity → Plugins. Then open Home → Plugins → Plugin Hub and pick it from Community Plugins.</p></div>
-  <div><h2>About compatibility</h2><p>It’s worked out from each plugin’s own files and documentation, compared with the latest CrossPoint release and each reader’s hardware. Nothing here has been tested on a reader. Plugins are made by the community and aren’t security-reviewed.</p></div>
-  <div><h2>Sources</h2><p>Built from the <a href="https://github.com/crosspoint-reader/crosspoint-plugin-hub">Plugin Hub catalog</a> as of <span id="when"></span>. Reader details come from the CrossPoint firmware and devices page. Screenshots belong to each plugin’s author. This page isn’t an official CrossPoint site.</p></div>
+  <div><h2>About compatibility</h2><p>It’s worked out from each plugin’s own files and documentation, compared with the latest CrossPoint release and each reader’s hardware. Nothing here has been tested on a reader. Plugins are made by the community and aren’t security-reviewed, so installing one is at your own risk.</p></div>
+  <div><h2>Mistakes and removals</h2><p>Most summaries and compatibility notes were written by AI from each plugin’s documentation, so some may be wrong. <a href="https://github.com/kizit/crosspoint-plugin-shelf/issues/new">Report a mistake or ask for something to be removed</a> on GitHub.</p></div>
+  <div><h2>Sources</h2><p>Built from the <a href="https://github.com/crosspoint-reader/crosspoint-plugin-hub">Plugin Hub catalog</a> as of <span id="when"></span>. Reader details come from the CrossPoint firmware and devices page. Screenshots belong to each plugin’s author, except the few marked as taken in an emulator. This is an independent fan project, not affiliated with CrossPoint, the plugin authors or any reader maker. Product names belong to their owners.</p></div>
 </div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script src="plugins.js"></script>
@@ -163,7 +180,8 @@ const show=()=>{
   <div class="body"><h2 id="dt">${E(p.title)}</h2><p>${E(p.about)}</p>
   <dl><div class="wide">${fit(p)||(me?'':'<dd>Choose your reader at the top of the page to see if this should work on it.</dd>')}${p.fitnote?`<dd>${E(p.fitnote)}</dd>`:''}</div>${F.map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>
   ${p.shots.length?'':drawn(p)?`<p>There’s no screenshot, so this is a sketch of its first screen, drawn from the plugin’s own files.${p.ui.signin?' You’d sign in before seeing it.':''}</p>`:'<p>There’s no screenshot, so this cover is a stand-in.</p>'}${p.archived?'<p>This project is archived and no longer maintained.</p>':''}
-  <div class="row">${repo?`<a class="go" href="${E(repo)}">Open on GitHub</a>`:'<span>No public project page.</span>'}${home&&home!==repo?`<a class="go alt" href="${E(home)}">Website</a>`:''}</div>${p.shots[0]?.emu?`<p class="tip">Picture taken in an emulator, because the author shows none.</p>`:''}</div>`;
+  <p class="tip">Community plugin, not reviewed for security. ${repo?'Check its GitHub page before you install it or enter a password.':'It has no public project page to check, so take care before you install it or enter a password.'}</p>
+  <div class="row">${repo?`<a class="go" href="${E(repo)}">Open on GitHub</a>`:''}${home&&home!==repo?`<a class="go alt" href="${E(home)}">Website</a>`:''}</div>${p.shots[0]?.emu?`<p class="tip">Picture taken in an emulator, because the author shows none.</p>`:''}</div>`;
   if(!d.open)d.showModal();d.scrollTop=0;nav();d.querySelectorAll('.shots img').forEach(i=>i.onload=nav);
 };
 const nav=()=>{const b=$('dlg').querySelector('.shots');if(b)$('dlg').querySelectorAll('[data-m]').forEach(x=>x.hidden=b.scrollWidth<=b.clientWidth+1)};
