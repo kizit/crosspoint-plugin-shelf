@@ -9,6 +9,6 @@ A gallery of community plugins for CrossPoint e-readers: screenshots, needs, and
 
 To view it locally, open `site/index.html`.
 
-## Emulator
+## Captured screenshots
 
-`cards.py` builds a small memory card image for each openly licensed plugin that runs on the reader, and copies the current CrossPoint firmware (MIT) next to them. The "Try it in your browser" button passes both to [eink-qemu](https://github.com/serialx/eink-qemu). `captures/` holds screens taken in that emulator for plugins whose authors show none; they are only used while that is true. The capture workflow is on the `emulator-test` branch.
+`captures/` holds screens taken in the [eink-qemu](https://github.com/serialx/eink-qemu) emulator for plugins whose authors show none. They are only used while that is true. The capture workflow is on the `emulator-test` branch.

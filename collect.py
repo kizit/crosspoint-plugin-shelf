@@ -148,7 +148,6 @@ if __name__=='__main__':
         o['named']=[x['id'] for x in R if re.search(x['match'],t,re.I if x['match'].islower() else 0)]
         o['sizes']=sorted({f'{min(a,b)}x{max(a,b)}' for a,b in ((int(a),int(b)) for a,b in re.findall(r'\b(\d{3,4}) ?[x×*] ?(\d{3,4})\b',t))})
         out.append({k:o.get(k) for k in keep}|dict(cat=r[1],fit=r[2],only=only,about=r[3],needs=r[4],fitnote=r[5]))
-        out[-1]['card']=bool(o['ui'] and r[2] in('ok','sized') and o.get('license') not in(None,'NOASSERTION'))
         if o['id'] not in N: print('no notes yet:',o['id'],'-',o['description'])
     js=lambda x:json.dumps(x,ensure_ascii=False).replace('<','\\u003c').replace('\u2028','').replace('\u2029','')
     with open(SITE+'/plugins.js','w') as f: f.write('window.CHECKED='+js(cat['generated_at'])+';\nwindow.FIRMWARE='+js({k:fw[k] for k in('version','date','url')})+';\nwindow.READERS='+js([{k:v for k,v in r.items() if k not in('match','asset')} for r in R])+';\nwindow.PLUGINS=[\n'+',\n'.join(map(js,out))+'\n];\n')

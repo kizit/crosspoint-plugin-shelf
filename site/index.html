@@ -74,7 +74,7 @@ dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 
 dt{font-size:14px;color:var(--soft)}dd{margin:2px 0 0;overflow-wrap:anywhere}
 .wide{grid-column:1/-1;border-block:1px solid var(--line);padding-block:10px}
 .go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--blue);color:var(--onblue);text-decoration:none;font-weight:600}
-.body .tip{font-size:14px;max-width:none;line-height:1.4}.tip+.tip{margin-top:-10px}.go.alt{background:none;color:var(--blue);border:1px solid currentColor}
+.body .tip{font-size:14px;max-width:none;line-height:1.4}.go.alt{background:none;color:var(--blue);border:1px solid currentColor}
 .x{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;background:var(--panel);padding:8px 12px}
 .x button{min-height:44px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:600;border-radius:8px}
 footer{background:var(--case);color:#e7e9e5;padding-block:36px}
@@ -108,8 +108,6 @@ footer h2{font-size:20px;margin-bottom:8px}footer p{font-size:15px;max-width:60c
 <p>These have a download in the latest CrossPoint release, <a id="fw"></a>. Plugin counts leave out any that need other firmware or a touch screen the reader lacks, and any with a screen size to check or unclear documentation.</p>
 <table class="stack"><thead><tr><th>Reader</th><th>Screen</th><th>Touch</th><th>Light</th><th>Tilt sensor</th><th>Clock chip</th><th>USB drive</th><th>Plugins that should work</th></tr></thead><tbody id="rt"></tbody></table>
 <p>A clock chip keeps time while the reader is off, which some reading-stats plugins rely on. USB drive mode lets a computer open the reader’s card over a cable. CrossPoint’s own <a href="https://crosspointreader.com/devices">devices page</a> has prices and where to buy, plus readers with early or partial support such as the M5Paper v1.1, T5 S3 Pro Lite and Metalio 4 Plus.</p>
-<h2>Try one without a reader</h2>
-<p><a href="https://serialx.github.io/eink-qemu/">eink-qemu</a> runs real CrossPoint firmware inside your browser, with a virtual memory card. It supports the X3, X4, X4 Classic, X4 Pro, BOOX Picco, EEGOREAD A4 and Sticky, and works best in Chrome. Plugins with a “Try it in your browser” button open there already loaded. For others, load the CrossPoint firmware file for your reader and add the plugin’s folder to the card under <code>/plugins/</code>. It’s a separate project and isn’t part of this site.</p>
 </section></main>
 <footer><div class="wrap">
   <div><h2>Installing one</h2><p>On the reader, turn on Settings → Connectivity → Plugins. Then open Home → Plugins → Plugin Hub and pick it from Community Plugins.</p></div>
@@ -136,7 +134,6 @@ const day=s=>s?new Date(s).toLocaleDateString(undefined,{year:'numeric',month:'s
 const type=p=>`<span class="type ${E(p.cat)}"><b>${E(p.title)}</b><i></i></span>`;
 const ui=p=>`<span class="ui"><b>← ${E(p.ui.title)}</b>${p.ui.rows.map(x=>`<span>${E(x)}</span>`).join('')}</span>`;
 const drawn=p=>p.ui&&p.ui.rows.length>1;
-const tryUrl=p=>{const u=f=>new URL('try/'+f,document.baseURI).href;return `https://serialx.github.io/eink-qemu/?device=x4c&ghosting=0&flash=${encodeURIComponent(u('crosspoint-x4c.bin'))}&sd=${encodeURIComponent(u(p.id+'.img'))}`};
 const card=p=>drawn(p)?ui(p):type(p);
 let cat='';
 $('when').textContent=day(window.CHECKED);
@@ -166,7 +163,7 @@ const show=()=>{
   <div class="body"><h2 id="dt">${E(p.title)}</h2><p>${E(p.about)}</p>
   <dl><div class="wide">${fit(p)||(me?'':'<dd>Choose your reader at the top of the page to see if this should work on it.</dd>')}${p.fitnote?`<dd>${E(p.fitnote)}</dd>`:''}</div>${F.map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>
   ${p.shots.length?'':drawn(p)?`<p>There’s no screenshot, so this is a sketch of its first screen, drawn from the plugin’s own files.${p.ui.signin?' You’d sign in before seeing it.':''}</p>`:'<p>There’s no screenshot, so this cover is a stand-in.</p>'}${p.archived?'<p>This project is archived and no longer maintained.</p>':''}
-  <div class="row">${p.card?`<a class="go" href="${E(tryUrl(p))}" target="_blank" rel="noopener">Try it in your browser</a>`:''}${repo?`<a class="go${p.card?' alt':''}" href="${E(repo)}">Open on GitHub</a>`:'<span>No public project page.</span>'}${home&&home!==repo?`<a class="go alt" href="${E(home)}">Website</a>`:''}</div>${p.shots[0]?.emu?`<p class="tip">Picture taken in an emulator, because the author shows none.</p>`:''}${p.card?`<p class="tip">The button opens a virtual X4 Classic with this plugin loaded. Use Chrome on a computer, wait half a minute, then choose Plugins.${p.ui.signin||!p.ui.rows.length?' It may need an account or your own server, so you might only see its setup screen.':''} It’s a separate project, and this replaces any memory card you saved there.</p>`:''}</div>`;
+  <div class="row">${repo?`<a class="go" href="${E(repo)}">Open on GitHub</a>`:'<span>No public project page.</span>'}${home&&home!==repo?`<a class="go alt" href="${E(home)}">Website</a>`:''}</div>${p.shots[0]?.emu?`<p class="tip">Picture taken in an emulator, because the author shows none.</p>`:''}</div>`;
   if(!d.open)d.showModal();d.scrollTop=0;nav();d.querySelectorAll('.shots img').forEach(i=>i.onload=nav);
 };
 const nav=()=>{const b=$('dlg').querySelector('.shots');if(b)$('dlg').querySelectorAll('[data-m]').forEach(x=>x.hidden=b.scrollWidth<=b.clientWidth+1)};

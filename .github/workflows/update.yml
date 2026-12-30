@@ -19,10 +19,6 @@ jobs:
       - run: pip install 'pillow>=11,<13'
       - run: python collect.py
         env: {GH_TOKEN: '${{ github.token }}'}
-      # Files for the "open in the emulator" links: CrossPoint (MIT) and one small card per plugin
-      - run: sudo apt-get install -y -qq dosfstools mtools >/dev/null
-      - run: python cards.py site
-        env: {GH_TOKEN: '${{ github.token }}'}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}

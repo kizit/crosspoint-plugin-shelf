@@ -4,4 +4,3 @@ site/plugins.js
 __pycache__/
 .DS_Store
 private-copy/
-site/try/
