@@ -17,9 +17,10 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
 header{background:var(--blue);color:var(--onblue);overflow:hidden}
-header .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;height:clamp(320px,40vw,440px)}
+header .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;height:clamp(360px,40vw,440px)}
 h1{font-size:clamp(36px,5vw,52px);font-weight:700}
 header p{margin-top:16px;max-width:44ch;font-size:17px}
+.pick{display:block;margin-top:22px;font-weight:600;font-size:17px}.pick select{display:block;margin-top:8px;width:min(100%,340px);height:54px;font-size:18px;font-weight:600;background:#fff;color:#141515;border:0;color-scheme:light}
 .wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;rotate:-6deg;scale:1.12}
 .wall div:nth-child(even){translate:0 34px}
 .reader{background:var(--case);border-radius:10px;padding:6px 6px 16px}
@@ -29,7 +30,7 @@ nav a{color:inherit;text-decoration:none;padding:13px 16px;font-weight:600;borde
 .ui{width:146px;height:202px;background:var(--paper);color:var(--print);border-radius:3px;padding:10px 8px;font-size:11px;line-height:1.3;text-align:start;overflow:hidden;display:block}
 .ui b{display:block;border-bottom:1px solid;padding-bottom:6px;margin-bottom:6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ui span{display:block;padding:3px 5px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ui span:first-of-type{background:#b9bbb7}.ui em{display:block;font-style:normal;padding:8px 4px}
-.shots .ui{width:min(262px,80vw);height:364px;font-size:17px;padding:18px 14px;margin:auto}.shots .ui b{font-size:20px;padding-bottom:10px;margin-bottom:10px}.shots .ui span{padding:5px 8px}
+.shots .ui{width:min(262px,80vw);height:364px;max-height:100%;font-size:17px;padding:18px 14px;margin:auto}.shots .ui b{font-size:20px;padding-bottom:10px;margin-bottom:10px}.shots .ui span{padding:5px 8px}
 #readers{padding-block:32px 56px;display:grid;gap:22px}#readers h2{font-size:clamp(26px,4vw,36px)}#readers p{max-width:68ch}
 table{border-collapse:collapse;width:100%;background:var(--panel);font-variant-numeric:tabular-nums}th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:14px;color:var(--soft);font-weight:500}tbody th{font-weight:600}tr.me{outline:3px solid var(--blue);outline-offset:-3px}
 td small,th small{display:block;font-size:13px;font-weight:400;color:var(--soft);max-width:34ch}
@@ -56,20 +57,22 @@ select{height:48px;font-size:16px;border:1px solid var(--line);border-radius:8px
 .tools i,.new i{background:conic-gradient(var(--print) 25%,transparent 0 50%,var(--print) 0 75%,transparent 0) 0 0/8px 8px}
 .extras i{background:conic-gradient(var(--print) 25%,transparent 0 50%,var(--print) 0 75%,transparent 0) 0 0/37px 37px}
 .txt{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.txt h2{font-size:20px}.txt p{font-size:15px;color:var(--soft)}
+.fit svg{align-self:flex-start;margin-top:1px}.txt h2{font-size:20px}.txt p{font-size:15px;color:var(--soft)}
 .fit{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
 .fit svg{width:18px;height:18px;flex:none}
 #none{padding:40px 0 80px;font-size:18px}
 dialog{border:0;padding:0;width:min(860px,100vw);max-width:none;max-height:min(92dvh,900px);background:var(--panel);color:var(--ink);border-radius:16px;overflow:auto}
+@media(min-width:641px){dialog[open]{display:flex;flex-direction:column;height:min(94dvh,900px);max-height:none}.x,.body{flex:none}.shots{flex:1 0 220px}.shots .ui,.shots .type{align-self:center}}
 dialog::backdrop{background:#000a}
-.shots{background:var(--case);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px}
-.shots img{height:min(46dvh,400px);width:auto;max-width:86%;object-fit:contain;scroll-snap-align:center;border-radius:4px;flex:none}
+.shots{background:var(--case);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}
+.shots>:first-child{margin-inline-start:auto}.shots>:last-child{margin-inline-end:auto}
+.shots img{height:100%;width:auto;max-width:86%;object-fit:contain;scroll-snap-align:center;border-radius:4px;flex:none}
 .shots .type{margin:auto}
-.body{padding:24px clamp(16px,4vw,32px) 32px;display:grid;gap:18px}
+.body{padding:20px clamp(16px,4vw,32px) 24px;display:grid;gap:14px}
 .body h2{font-size:clamp(26px,4vw,34px)}.body>p{font-size:17px;max-width:65ch}
-dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px}
+dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
 dt{font-size:14px;color:var(--soft)}dd{margin:2px 0 0;overflow-wrap:anywhere}
-.wide{grid-column:1/-1;border-block:1px solid var(--line);padding-block:14px}
+.wide{grid-column:1/-1;border-block:1px solid var(--line);padding-block:10px}
 .go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--blue);color:var(--onblue);text-decoration:none;font-weight:600}
 .go.alt{background:none;color:var(--blue);border:1px solid currentColor}
 .x{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;background:var(--panel);padding:8px 12px}
@@ -78,13 +81,14 @@ footer{background:var(--case);color:#e7e9e5;padding-block:36px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
 footer h2{font-size:20px;margin-bottom:8px}footer p{font-size:15px;max-width:60ch}footer a{color:#b3bfff}
 @media(max-width:820px){.stack thead{display:none}.stack tr{display:grid;padding:12px 4px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 12px}.stack td{display:flex;gap:12px}.stack td::before{content:attr(data-l);flex:0 0 8em;color:var(--soft)}.stack tbody th{font-size:18px}}
-@media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr);height:auto;padding-top:32px;gap:26px}.wall{height:190px;scale:1.05}select{flex:1 1 140px}dialog{border-radius:0;max-height:100dvh;height:100dvh}dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr);height:auto;padding-top:32px;gap:26px}.wall{height:190px;scale:1.05}select{flex:1 1 140px}dialog{border-radius:0;max-height:100dvh;height:100dvh}dl{grid-template-columns:minmax(0,1fr)}.shots img{height:min(46dvh,400px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div><h1>CrossPoint plugins</h1><p>See what each community plugin does, what it needs, and whether it should work on your e-reader.</p></div>
+  <div><h1>CrossPoint plugins</h1><p>See what each community plugin does, what it needs, and whether it should work on your e-reader.</p>
+  <label class="pick" for="reader">Which reader do you have?<select id="reader"></select></label></div>
   <div class="wall" id="wall" aria-hidden="true"></div>
 </div></header>
 <nav aria-label="Sections"><div class="wrap"><a href="#plugins" id="n1">Plugins</a><a href="#readers-list" id="n2">Readers</a></div></nav>
@@ -92,8 +96,7 @@ footer h2{font-size:20px;margin-bottom:8px}footer p{font-size:15px;max-width:60c
   <div id="tools">
     <div class="row">
       <input id="q" type="search" placeholder="Search plugins" aria-label="Search plugins" autocomplete="off">
-      <select id="reader" aria-label="Your reader"></select>
-      <select id="fit" aria-label="Compatibility"><option value="">Any compatibility</option><option value="ok">Should work</option><option value="nono">Hide ones that won’t work</option></select>
+      <select id="fit" aria-label="Compatibility" hidden></select>
       <select id="sort" aria-label="Sort"><option value="shots">Screenshots first</option><option value="new">Recently updated</option><option value="az">A to Z</option><option value="stars">Most GitHub stars</option></select>
     </div>
     <div class="chips" id="cats" role="group" aria-label="Category"></div>
@@ -121,12 +124,13 @@ const $=i=>document.getElementById(i), P=window.PLUGINS;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CAT={books:'Get books',articles:'News and articles',stats:'Stats and sync',sleep:'Sleep screens',tools:'Tools',extras:'Games and extras',new:'New'};
 const R=window.READERS.filter(r=>r.supported),FW=window.FIRMWARE.version;
-const FIT={ok:['Should work','<path d="M4 9.5l3.5 3.5L14 5.5"/>'],sized:['Check the screen size','<path d="M9 4v6M9 13v.5"/>'],unclear:['Compatibility unclear','<path d="M9 4v6M9 13v.5"/>'],touch:['Needs a touch screen','<path d="M5 5l8 8M13 5l-8 8"/>'],newer:['Needs CrossPoint after 2.1.0','<path d="M9 14V4M5 8l4-4 4 4"/>'],other:['Needs different firmware','<path d="M5 5l8 8M13 5l-8 8"/>']};
+const YES='<path d="M4 9.5l3.5 3.5L14 5.5"/>',NO='<path d="M5 5l8 8M13 5l-8 8"/>',ASK='<path d="M9 4v6M9 13v.5"/>',UP='<path d="M9 14V4M5 8l4-4 4 4"/>';
+const FIT={ok:(p,r)=>r&&[`Should work on the ${r.name}`,YES],sized:(p,r)=>r&&[`May not fit the ${r.name} screen`,ASK],unclear:(p,r)=>r&&[`Not clear if it works on the ${r.name}`,ASK],touch:(p,r)=>[`Won’t work: the ${r.name} has no touch screen`,NO],newer:()=>['Needs a CrossPoint version newer than 2.1.0',UP],other:p=>[p.only?`Only works with ${p.only} firmware, not CrossPoint`:'Doesn’t work with standard CrossPoint',NO]};
 const TOUCH=['train-tracks-puzzle'];
 let me='';try{me=localStorage.getItem('reader')||''}catch{}
 const get=i=>R.find(r=>r.id===i);if(!get(me))me='';
 const judge=(p,r)=>['other','newer','unclear'].includes(p.fit)?(r&&!r.touch&&TOUCH.includes(p.id)?'touch':p.fit):p.fit==='sized'?(r&&p.sizes.includes(r.w+'x'+r.h)?'ok':'sized'):'ok';
-const fit=p=>{const f=FIT[judge(p,get(me))];return `<span class="fit"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${f[1]}</svg>${f[0]}</span>`};
+const fit=p=>{const f=FIT[judge(p,get(me))](p,get(me));return f?`<span class="fit"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${f[1]}</svg><span>${E(f[0])}</span></span>`:''};
 const RUN={reader:'on the reader',web:'in a browser, through the reader’s web page',auto:'by itself, such as when the reader sleeps'};
 const day=s=>s?new Date(s).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'Unknown';
 const type=p=>`<span class="type ${E(p.cat)}"><b>${E(p.title)}</b><i></i></span>`;
@@ -156,21 +160,24 @@ const show=()=>{
   const F=[['Needs',p.needs||'Not documented'],['Runs',p.run.length?p.run.map(x=>RUN[x]).join('; ').replace(/^./,c=>c.toUpperCase()):'Not documented'],['Readers its docs mention',R.filter(r=>p.named.includes(r.id)).map(r=>r.name).join(', ')||'None by name'],['Made by',p.author],['Version',`${p.version}${p.published_at?', '+day(p.published_at):''}`],['License',p.license&&p.license!=='NOASSERTION'?p.license:'None stated']];
   if(p.stars!=null)F.push(['GitHub stars',p.stars.toLocaleString()]);
   F.push(['Category',CAT[p.cat]]);
-  d.innerHTML=`<div class="x"><span>${p.shots.length>1?'<button type="button" data-m="-1">Previous</button><button type="button" data-m="1">Next</button>':''}</span><button type="button" data-close>Close</button></div>
+  d.innerHTML=`<div class="x"><span>${p.shots.length>1?'<button type="button" hidden data-m="-1">Previous</button><button type="button" hidden data-m="1">Next</button>':''}</span><button type="button" data-close>Close</button></div>
   <div class="shots" tabindex="0" aria-label="Screenshots">${p.shots.length?p.shots.map((s,i)=>`<img src="${E(s.src)}" alt="${E(p.title)}, screenshot ${i+1} of ${p.shots.length}">`).join(''):card(p)}</div>
   <div class="body"><h2 id="dt">${E(p.title)}</h2><p>${E(p.about)}</p>
-  <dl><div class="wide">${fit(p)}${p.fitnote?`<dd>${E(p.fitnote)}</dd>`:''}</div>${F.map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>
+  <dl><div class="wide">${fit(p)||(me?'':'<dd>Choose your reader at the top of the page to see if this should work on it.</dd>')}${p.fitnote?`<dd>${E(p.fitnote)}</dd>`:''}</div>${F.map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>
   ${p.shots.length?'':drawn(p)?`<p>There’s no screenshot, so this is a sketch of its first screen, drawn from the plugin’s own files.${p.ui.signin?' You’d sign in before seeing it.':''}</p>`:'<p>There’s no screenshot, so this cover is a stand-in.</p>'}${p.archived?'<p>This project is archived and no longer maintained.</p>':''}
   <div class="row">${repo?`<a class="go" href="${E(repo)}">Open on GitHub</a>`:'<span>No public project page.</span>'}${home&&home!==repo?`<a class="go alt" href="${E(home)}">Website</a>`:''}</div></div>`;
-  if(!d.open)d.showModal();d.scrollTop=0;
+  if(!d.open)d.showModal();d.scrollTop=0;nav();d.querySelectorAll('.shots img').forEach(i=>i.onload=nav);
 };
+const nav=()=>{const b=$('dlg').querySelector('.shots');if(b)$('dlg').querySelectorAll('[data-m]').forEach(x=>x.hidden=b.scrollWidth<=b.clientWidth+1)};
+addEventListener('resize',nav);
 const move=n=>{const b=$('dlg').querySelector('.shots'),I=[...b.children],m=b.scrollLeft+b.clientWidth/2;let c=0;I.forEach((e,i)=>{if(Math.abs(e.offsetLeft-b.offsetLeft+e.offsetWidth/2-m)<Math.abs(I[c].offsetLeft-b.offsetLeft+I[c].offsetWidth/2-m))c=i});const t=I[Math.max(0,Math.min(I.length-1,c+n))];b.scrollTo({left:t.offsetLeft-b.offsetLeft+t.offsetWidth/2-b.clientWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;cats();draw();$('cats').querySelector(`[data-c="${cat}"]`).focus()}};
-$('reader').innerHTML='<option value="">Any reader</option>'+R.map(r=>`<option value="${E(r.id)}">${E(r.name)}</option>`).join('');$('reader').value=me;
+$('reader').innerHTML='<option value="">Choose your reader</option>'+R.map(r=>`<option value="${E(r.id)}">${E(r.name)}</option>`).join('');$('reader').value=me;
 $('fw').textContent=FW+' ('+day(window.FIRMWARE.date)+')';$('fw').href=window.FIRMWARE.url;
 const yes=x=>x==null?'Not listed':x?'Yes':'No';
 const table=()=>{$('rt').innerHTML=R.map(r=>`<tr class="${r.id===me?'me':''}"><th scope="row">${E(r.name)}${r.note?`<small>${E(r.note)}</small>`:''}</th>${[['Screen',[r.size,r.w?r.w+'×'+r.h:''].filter(Boolean).join(', ')||'Not listed'],['Touch',yes(r.touch)],['Light',r.light==null?'Not listed':r.light||'No'],['Tilt sensor',yes(r.tilt)],['Clock chip',yes(r.clock)],['USB drive',yes(r.usb)],['Should work',P.filter(p=>judge(p,r)==='ok').length+' of '+P.length]].map(([l,v])=>`<td data-l="${l}">${E(v)}</td>`).join('')}</tr>`).join('')};
-$('reader').onchange=()=>{me=$('reader').value;try{localStorage.setItem('reader',me)}catch{}draw();table()};table();
+const fits=()=>{const r=get(me),v=$('fit').value;$('fit').hidden=!r;$('fit').innerHTML=r?`<option value="">All plugins</option><option value="ok">Should work on the ${E(r.name)}</option><option value="nono">Hide ones that won’t work</option>`:'<option value=""></option>';$('fit').value=r?v:''};fits();
+$('reader').onchange=()=>{me=$('reader').value;fits();try{localStorage.setItem('reader',me)}catch{}draw();table()};table();
 $('q').oninput=$('fit').onchange=$('sort').onchange=draw;
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id};
 $('dlg').onclick=e=>{if(e.target===$('dlg')||e.target.closest('[data-close]'))$('dlg').close();const m=e.target.closest('[data-m]');if(m)move(+m.dataset.m)};
