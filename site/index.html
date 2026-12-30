@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CrossPoint plugin shelf</title>
+<meta name="claude:search" content="A browsable gallery of community plugins for CrossPoint e-reader firmware. Pick your reader to see what should work on it, search and filter, then open a plugin for screenshots, what it needs and its GitHub page. Also compares the readers that run CrossPoint. Looks like a shelf of small e-ink screens. Also a plugin directory, catalog or app store.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9dbd8,#151617);--panel:light-dark(#f4f5f2,#222426);--ink:light-dark(#141515,#f0f1ee);--soft:light-dark(#4d5150,#a9adaa);--line:light-dark(#b3b7b3,#3c3f41);--blue:light-dark(#1c37e0,#93a4ff);--onblue:light-dark(#fff,#10132b);--case:light-dark(#2a2c2d,#050606);--paper:#eceeea;--print:#191a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}img{max-width:100%;display:block}a{color:var(--blue)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+header{background:var(--blue);color:var(--onblue);overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center;height:clamp(320px,40vw,440px)}
+h1{font-size:clamp(36px,5vw,52px);font-weight:700}
+header p{margin-top:16px;max-width:44ch;font-size:17px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;rotate:-6deg;scale:1.12}
+.wall div:nth-child(even){translate:0 34px}
+.reader{background:var(--case);border-radius:10px;padding:6px 6px 16px}
+.reader img{width:100%;aspect-ratio:23/32;object-fit:cover;object-position:top;border-radius:3px;background:var(--paper)}
+nav{background:var(--case);color:#e7e9e5}nav .wrap{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;padding:13px 16px;font-weight:600;border-bottom:4px solid transparent}nav a[aria-current]{border-color:#93a4ff}
+.ui{width:146px;height:202px;background:var(--paper);color:var(--print);border-radius:3px;padding:10px 8px;font-size:11px;line-height:1.3;text-align:start;overflow:hidden;display:block}
+.ui b{display:block;border-bottom:1px solid;padding-bottom:6px;margin-bottom:6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui span{display:block;padding:3px 5px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ui span:first-of-type{background:#b9bbb7}.ui em{display:block;font-style:normal;padding:8px 4px}
+.shots .ui{width:min(262px,80vw);height:364px;font-size:17px;padding:18px 14px;margin:auto}.shots .ui b{font-size:20px;padding-bottom:10px;margin-bottom:10px}.shots .ui span{padding:5px 8px}
+#readers{padding-block:32px 56px;display:grid;gap:22px}#readers h2{font-size:clamp(26px,4vw,36px)}#readers p{max-width:68ch}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-variant-numeric:tabular-nums}th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:14px;color:var(--soft);font-weight:500}tbody th{font-weight:600}tr.me{outline:3px solid var(--blue);outline-offset:-3px}
+td small,th small{display:block;font-size:13px;font-weight:400;color:var(--soft);max-width:34ch}
+#tools{padding-block:20px 8px;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 240px;font-size:16px;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+select{height:48px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 10px;flex:0 1 auto;max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#count{color:var(--soft)}
+#grid{list-style:none;margin:0;padding:14px 0 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+#grid button{width:100%;height:100%;text-align:start;border:0;padding:0;background:var(--panel);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+#grid button:hover .pic img{scale:1.03}
+.pic{height:230px;width:100%;background:var(--case);display:grid;place-items:center;overflow:hidden;padding:14px;flex:none}
+.pic img{max-height:202px;width:auto;border-radius:3px;transition:scale .2s}
+.type{width:146px;height:202px;background:var(--paper);color:var(--print);border-radius:3px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.type b{font:700 20px/1.1 Literata,Georgia,serif;padding:14px 12px 0;overflow-wrap:break-word;hyphens:auto}
+.type i{display:block;height:74px;flex:none}
+.books i{background:repeating-linear-gradient(90deg,var(--print) 0 13px,var(--paper) 13px 15px,var(--print) 15px 22px,var(--paper) 22px 25px)}
+.articles i{background:repeating-linear-gradient(var(--print) 0 2px,transparent 2px 9px);margin:0 12px 12px;height:60px}
+.stats i{background:linear-gradient(var(--print),var(--print)) 12px 100%/16px 40%,linear-gradient(var(--print),var(--print)) 38px 100%/16px 75%,linear-gradient(var(--print),var(--print)) 64px 100%/16px 55%,linear-gradient(var(--print),var(--print)) 90px 100%/16px 100%,linear-gradient(var(--print),var(--print)) 116px 100%/16px 65%;background-repeat:no-repeat}
+.sleep i{background:radial-gradient(circle at 112px 26px,var(--paper) 0 15px,transparent 16px),radial-gradient(var(--paper) 1px,transparent 1.5px) 0 0/19px 17px,var(--print)}
+.tools i,.new i{background:conic-gradient(var(--print) 25%,transparent 0 50%,var(--print) 0 75%,transparent 0) 0 0/8px 8px}
+.extras i{background:conic-gradient(var(--print) 25%,transparent 0 50%,var(--print) 0 75%,transparent 0) 0 0/37px 37px}
+.txt{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.txt h2{font-size:20px}.txt p{font-size:15px;color:var(--soft)}
+.fit{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.fit svg{width:18px;height:18px;flex:none}
+#none{padding:40px 0 80px;font-size:18px}
+dialog{border:0;padding:0;width:min(860px,100vw);max-width:none;max-height:min(92dvh,900px);background:var(--panel);color:var(--ink);border-radius:16px;overflow:auto}
+dialog::backdrop{background:#000a}
+.shots{background:var(--case);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px}
+.shots img{height:min(46dvh,400px);width:auto;max-width:86%;object-fit:contain;scroll-snap-align:center;border-radius:4px;flex:none}
+.shots .type{margin:auto}
+.body{padding:24px clamp(16px,4vw,32px) 32px;display:grid;gap:18px}
+.body h2{font-size:clamp(26px,4vw,34px)}.body>p{font-size:17px;max-width:65ch}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px}
+dt{font-size:14px;color:var(--soft)}dd{margin:2px 0 0;overflow-wrap:anywhere}
+.wide{grid-column:1/-1;border-block:1px solid var(--line);padding-block:14px}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--blue);color:var(--onblue);text-decoration:none;font-weight:600}
+.go.alt{background:none;color:var(--blue);border:1px solid currentColor}
+.x{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;background:var(--panel);padding:8px 12px}
+.x button{min-height:44px;padding:0 14px;border:0;background:none;cursor:pointer;font-weight:600;border-radius:8px}
+footer{background:var(--case);color:#e7e9e5;padding-block:36px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+footer h2{font-size:20px;margin-bottom:8px}footer p{font-size:15px;max-width:60ch}footer a{color:#b3bfff}
+@media(max-width:820px){.stack thead{display:none}.stack tr{display:grid;padding:12px 4px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 12px}.stack td{display:flex;gap:12px}.stack td::before{content:attr(data-l);flex:0 0 8em;color:var(--soft)}.stack tbody th{font-size:18px}}
+@media(max-width:640px){header .wrap{grid-template-columns:minmax(0,1fr);height:auto;padding-top:32px;gap:26px}.wall{height:190px;scale:1.05}select{flex:1 1 140px}dialog{border-radius:0;max-height:100dvh;height:100dvh}dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>CrossPoint plugins</h1><p>See what each community plugin does, what it needs, and whether it should work on your e-reader.</p></div>
+  <div class="wall" id="wall" aria-hidden="true"></div>
+</div></header>
+<nav aria-label="Sections"><div class="wrap"><a href="#plugins" id="n1">Plugins</a><a href="#readers-list" id="n2">Readers</a></div></nav>
+<main class="wrap"><section id="shelf">
+  <div id="tools">
+    <div class="row">
+      <input id="q" type="search" placeholder="Search plugins" aria-label="Search plugins" autocomplete="off">
+      <select id="reader" aria-label="Your reader"></select>
+      <select id="fit" aria-label="Compatibility"><option value="">Any compatibility</option><option value="ok">Should work</option><option value="nono">Hide ones that won’t work</option></select>
+      <select id="sort" aria-label="Sort"><option value="shots">Screenshots first</option><option value="new">Recently updated</option><option value="az">A to Z</option><option value="stars">Most GitHub stars</option></select>
+    </div>
+    <div class="chips" id="cats" role="group" aria-label="Category"></div>
+    <p id="count" role="status"></p>
+  </div>
+  <ul id="grid"></ul>
+  <p id="none" hidden>No plugins match. Try a shorter search or another category.</p></section>
+<section id="readers" hidden><h2>Readers that run CrossPoint</h2>
+<p>These have a download in the latest CrossPoint release, <a id="fw"></a>. Plugin counts leave out any that need other firmware or a touch screen the reader lacks, and any with a screen size to check or unclear documentation.</p>
+<table class="stack"><thead><tr><th>Reader</th><th>Screen</th><th>Touch</th><th>Light</th><th>Tilt sensor</th><th>Clock chip</th><th>USB drive</th><th>Plugins that should work</th></tr></thead><tbody id="rt"></tbody></table>
+<p>A clock chip keeps time while the reader is off, which some reading-stats plugins rely on. USB drive mode lets a computer open the reader’s card over a cable. CrossPoint’s own <a href="https://crosspointreader.com/devices">devices page</a> has prices and where to buy, plus readers with early or partial support such as the M5Paper v1.1, T5 S3 Pro Lite and Metalio 4 Plus.</p>
+<h2>Try one without a reader</h2>
+<p><a href="https://serialx.github.io/eink-qemu/">eink-qemu</a> runs real CrossPoint firmware inside your browser, with a virtual memory card. It supports the X3, X4, X4 Classic, X4 Pro, BOOX Picco, EEGOREAD A4 and Sticky, and works best in Chrome. Load the firmware file for your reader from the CrossPoint release, then add a plugin’s folder to the card under <code>/plugins/</code>. It’s a separate project and isn’t part of this site.</p>
+</section></main>
+<footer><div class="wrap">
+  <div><h2>Installing one</h2><p>On the reader, turn on Settings → Connectivity → Plugins. Then open Home → Plugins → Plugin Hub and pick it from Community Plugins.</p></div>
+  <div><h2>About compatibility</h2><p>It’s worked out from each plugin’s own files and documentation, compared with the latest CrossPoint release and each reader’s hardware. Nothing here has been tested on a reader. Plugins are made by the community and aren’t security-reviewed.</p></div>
+  <div><h2>Sources</h2><p>Built from the <a href="https://github.com/crosspoint-reader/crosspoint-plugin-hub">Plugin Hub catalog</a> as of <span id="when"></span>. Reader details come from the CrossPoint firmware and devices page. Screenshots belong to each plugin’s author. This page isn’t an official CrossPoint site.</p></div>
+</div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script src="plugins.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), P=window.PLUGINS;
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CAT={books:'Get books',articles:'News and articles',stats:'Stats and sync',sleep:'Sleep screens',tools:'Tools',extras:'Games and extras',new:'New'};
+const R=window.READERS.filter(r=>r.supported),FW=window.FIRMWARE.version;
+const FIT={ok:['Should work','<path d="M4 9.5l3.5 3.5L14 5.5"/>'],sized:['Check the screen size','<path d="M9 4v6M9 13v.5"/>'],unclear:['Compatibility unclear','<path d="M9 4v6M9 13v.5"/>'],touch:['Needs a touch screen','<path d="M5 5l8 8M13 5l-8 8"/>'],newer:['Needs CrossPoint after 2.1.0','<path d="M9 14V4M5 8l4-4 4 4"/>'],other:['Needs different firmware','<path d="M5 5l8 8M13 5l-8 8"/>']};
+const TOUCH=['train-tracks-puzzle'];
+let me='';try{me=localStorage.getItem('reader')||''}catch{}
+const get=i=>R.find(r=>r.id===i);if(!get(me))me='';
+const judge=(p,r)=>['other','newer','unclear'].includes(p.fit)?(r&&!r.touch&&TOUCH.includes(p.id)?'touch':p.fit):p.fit==='sized'?(r&&p.sizes.includes(r.w+'x'+r.h)?'ok':'sized'):'ok';
+const fit=p=>{const f=FIT[judge(p,get(me))];return `<span class="fit"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${f[1]}</svg>${f[0]}</span>`};
+const RUN={reader:'on the reader',web:'in a browser, through the reader’s web page',auto:'by itself, such as when the reader sleeps'};
+const day=s=>s?new Date(s).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'Unknown';
+const type=p=>`<span class="type ${E(p.cat)}"><b>${E(p.title)}</b><i></i></span>`;
+const ui=p=>`<span class="ui"><b>← ${E(p.ui.title)}</b>${p.ui.rows.map(x=>`<span>${E(x)}</span>`).join('')}</span>`;
+const drawn=p=>p.ui&&p.ui.rows.length>1;
+const card=p=>drawn(p)?ui(p):type(p);
+let cat='';
+$('when').textContent=day(window.CHECKED);
+$('wall').innerHTML=[['found-objects',2],['reading-stats',0],['lights-out',1],['bookshelf-sleepscreen',1],['train-tracks-puzzle',1],['found-objects',1],['lights-out',3],['reading-stats',1]].map(([i,n])=>P.find(p=>p.id===i)?.shots[n]).filter(Boolean).map(s=>`<div class="reader"><img src="${E(s.src)}" alt=""></div>`).join('');
+const cats=()=>{$('cats').innerHTML=[['','All'],...Object.entries(CAT).filter(([k])=>P.some(p=>p.cat===k))].map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}">${n}</button>`).join('')};
+const draw=()=>{
+  const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),f=$('fit').value,s=$('sort').value;
+  const L=P.filter(p=>(!cat||p.cat===cat)&&(!f||(f==='ok'?judge(p,get(me))==='ok':!['newer','other','touch'].includes(judge(p,get(me)))))&&w.every(x=>[p.title,p.about,p.author,p.needs,CAT[p.cat]].join(' ').toLowerCase().includes(x)));
+  const az=(a,b)=>a.title.localeCompare(b.title);
+  L.sort({az,new:(a,b)=>(b.published_at||'').localeCompare(a.published_at||'')||az(a,b),stars:(a,b)=>(b.stars||0)-(a.stars||0)||az(a,b),shots:(a,b)=>!!b.shots.length-!!a.shots.length||az(a,b)}[s]);
+  $('count').textContent=L.length===P.length?`${P.length} plugins`:`${L.length} of ${P.length} plugins`;
+  $('none').hidden=!!L.length;
+  $('grid').innerHTML=L.map(p=>`<li><button type="button" data-id="${E(p.id)}"><span class="pic">${p.shots[0]?`<img loading="lazy" src="${E(p.shots[0].src)}" width="${+p.shots[0].w}" height="${+p.shots[0].h}" style="height:auto" alt="Screenshot of ${E(p.title)}">`:card(p)}</span><span class="txt"><h2>${E(p.title)}</h2><p>${E(p.about)}</p>${fit(p)}</span></button></li>`).join('');
+};
+let view='';
+const show=()=>{
+  const h=location.hash.slice(1),p=P.find(p=>p.id===h),d=$('dlg');
+  if(!p){view=h==='readers-list'?h:'';$('shelf').hidden=!!view;$('readers').hidden=!view;$(view?'n2':'n1').setAttribute('aria-current','page');$(view?'n1':'n2').removeAttribute('aria-current')}
+  if(!p){if(d.open)d.close();return}
+  const repo=p.repository&&/^[\w.-]+\/[\w.-]+$/.test(p.repository)?'https://github.com/'+p.repository:'';
+  const home=/^https:\/\//.test(p.homepage||'')?p.homepage:'';
+  const F=[['Needs',p.needs||'Not documented'],['Runs',p.run.length?p.run.map(x=>RUN[x]).join('; ').replace(/^./,c=>c.toUpperCase()):'Not documented'],['Readers its docs mention',R.filter(r=>p.named.includes(r.id)).map(r=>r.name).join(', ')||'None by name'],['Made by',p.author],['Version',`${p.version}${p.published_at?', '+day(p.published_at):''}`],['License',p.license&&p.license!=='NOASSERTION'?p.license:'None stated']];
+  if(p.stars!=null)F.push(['GitHub stars',p.stars.toLocaleString()]);
+  F.push(['Category',CAT[p.cat]]);
+  d.innerHTML=`<div class="x"><span>${p.shots.length>1?'<button type="button" data-m="-1">Previous</button><button type="button" data-m="1">Next</button>':''}</span><button type="button" data-close>Close</button></div>
+  <div class="shots" tabindex="0" aria-label="Screenshots">${p.shots.length?p.shots.map((s,i)=>`<img src="${E(s.src)}" alt="${E(p.title)}, screenshot ${i+1} of ${p.shots.length}">`).join(''):card(p)}</div>
+  <div class="body"><h2 id="dt">${E(p.title)}</h2><p>${E(p.about)}</p>
+  <dl><div class="wide">${fit(p)}${p.fitnote?`<dd>${E(p.fitnote)}</dd>`:''}</div>${F.map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>
+  ${p.shots.length?'':drawn(p)?`<p>There’s no screenshot, so this is a sketch of its first screen, drawn from the plugin’s own files.${p.ui.signin?' You’d sign in before seeing it.':''}</p>`:'<p>There’s no screenshot, so this cover is a stand-in.</p>'}${p.archived?'<p>This project is archived and no longer maintained.</p>':''}
+  <div class="row">${repo?`<a class="go" href="${E(repo)}">Open on GitHub</a>`:'<span>No public project page.</span>'}${home&&home!==repo?`<a class="go alt" href="${E(home)}">Website</a>`:''}</div></div>`;
+  if(!d.open)d.showModal();d.scrollTop=0;
+};
+const move=n=>{const b=$('dlg').querySelector('.shots'),I=[...b.children],m=b.scrollLeft+b.clientWidth/2;let c=0;I.forEach((e,i)=>{if(Math.abs(e.offsetLeft-b.offsetLeft+e.offsetWidth/2-m)<Math.abs(I[c].offsetLeft-b.offsetLeft+I[c].offsetWidth/2-m))c=i});const t=I[Math.max(0,Math.min(I.length-1,c+n))];b.scrollTo({left:t.offsetLeft-b.offsetLeft+t.offsetWidth/2-b.clientWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;cats();draw();$('cats').querySelector(`[data-c="${cat}"]`).focus()}};
+$('reader').innerHTML='<option value="">Any reader</option>'+R.map(r=>`<option value="${E(r.id)}">${E(r.name)}</option>`).join('');$('reader').value=me;
+$('fw').textContent=FW+' ('+day(window.FIRMWARE.date)+')';$('fw').href=window.FIRMWARE.url;
+const yes=x=>x==null?'Not listed':x?'Yes':'No';
+const table=()=>{$('rt').innerHTML=R.map(r=>`<tr class="${r.id===me?'me':''}"><th scope="row">${E(r.name)}${r.note?`<small>${E(r.note)}</small>`:''}</th>${[['Screen',[r.size,r.w?r.w+'×'+r.h:''].filter(Boolean).join(', ')||'Not listed'],['Touch',yes(r.touch)],['Light',r.light==null?'Not listed':r.light||'No'],['Tilt sensor',yes(r.tilt)],['Clock chip',yes(r.clock)],['USB drive',yes(r.usb)],['Should work',P.filter(p=>judge(p,r)==='ok').length+' of '+P.length]].map(([l,v])=>`<td data-l="${l}">${E(v)}</td>`).join('')}</tr>`).join('')};
+$('reader').onchange=()=>{me=$('reader').value;try{localStorage.setItem('reader',me)}catch{}draw();table()};table();
+$('q').oninput=$('fit').onchange=$('sort').onchange=draw;
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id};
+$('dlg').onclick=e=>{if(e.target===$('dlg')||e.target.closest('[data-close]'))$('dlg').close();const m=e.target.closest('[data-m]');if(m)move(+m.dataset.m)};
+$('dlg').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}};
+$('dlg').onclose=()=>{if(P.some(p=>p.id===location.hash.slice(1)))location.hash='plugins'};
+addEventListener('hashchange',show);
+cats();draw();show();
+}
+</script>
+</body>
+</html>

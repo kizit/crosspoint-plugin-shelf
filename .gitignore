@@ -1,0 +1,6 @@
+cache/
+site/shots/
+site/plugins.js
+__pycache__/
+.DS_Store
+private-copy/

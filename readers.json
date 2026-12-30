@@ -1,0 +1,13 @@
+[
+{"id":"a4","asset":"eego_a4","name":"EEGOREAD A4","size":"3.98\"","w":552,"h":768,"touch":1,"light":"Warm and cool","tilt":0,"clock":1,"usb":1,"match":"eego|\\bA4\\b","note":"The A4 Lite is the same reader without the light. Has a display calibration tool."},
+{"id":"x3","asset":"x3-x4","name":"Xteink X3","size":"3.7\"","w":528,"h":792,"touch":0,"light":"","tilt":1,"clock":1,"usb":0,"match":"\\bX3\\b","note":"Limited memory, so it can’t run some heavier features."},
+{"id":"x4","asset":"x3-x4","name":"Xteink X4","size":"4.3\"","w":480,"h":800,"touch":0,"light":"","tilt":0,"clock":0,"usb":0,"match":"\\bX4\\b(?! ?(Pro|Classic|C\\b))","note":"Limited memory, and no clock chip. The reader most plugins were first made for."},
+{"id":"x4pro","asset":"x4pro","name":"Xteink X4 Pro","size":"4.3\"","w":480,"h":800,"touch":1,"light":"Warm and cool","tilt":0,"clock":1,"usb":1,"match":"X4 ?Pro","note":""},
+{"id":"x4c","asset":"x4c","name":"Xteink X4 Classic","size":"4.3\"","w":480,"h":800,"touch":0,"light":"","tilt":1,"clock":1,"usb":1,"match":"X4 ?Classic|\\bX4C\\b","note":"Also sold as the X4C. Buttons only."},
+{"id":"picco","asset":"picco","name":"BOOX Picco","size":"3.97\"","w":480,"h":800,"touch":1,"light":"Warm and cool","tilt":1,"clock":1,"usb":1,"match":"picco","note":"Firmware updates go over USB only."},
+{"id":"papermono","asset":"papermono","name":"M5Stack Paper Mono","size":"3.97\"","w":480,"h":800,"touch":1,"light":"Brightness only","tilt":1,"clock":1,"usb":1,"match":"paper ?mono","note":"There is also a Lite version."},
+{"id":"sticky","asset":"sticky","name":"Seeed reTerminal Sticky","size":"3.97\"","w":480,"h":800,"touch":1,"light":"","tilt":1,"clock":1,"usb":0,"match":"sticky","note":""},
+{"id":"metalio","asset":"metalio_eink4","name":"Metalio E-Ink 4","size":"3.97\"","w":480,"h":800,"touch":1,"light":"","tilt":0,"clock":1,"usb":1,"match":"metalio e-?ink ?4(?! ?plus)","note":""},
+{"id":"ws397","asset":"ws397","name":"Waveshare ESP32-S3 3.97\"","size":"3.97\"","w":480,"h":800,"touch":0,"light":"","tilt":1,"clock":1,"usb":1,"match":"waveshare","note":"A bare development board. You need to make a case for it."},
+{"id":"onepage","asset":"onepage","name":"OnePage Reader","size":"","w":480,"h":800,"touch":0,"light":"","tilt":0,"clock":0,"usb":0,"match":"onepage","note":"An open-hardware reader you build yourself."}
+]
