@@ -2,6 +2,7 @@
 """Collect CrossPoint plugin info and screenshots into site/plugins.json + site/shots/.
 Needs: gh (signed in, or GH_TOKEN set), Pillow. Run:  python3 collect.py
 notes.tsv holds the hand-written summaries; readers.json holds the reader specs. Everything else is fetched."""
+import glob, shutil
 import json, re, subprocess, io, os, sys, hashlib, urllib.request, urllib.parse, html, posixpath
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageOps
@@ -123,6 +124,12 @@ if __name__=='__main__':
     ver=tuple(int(x) for x in re.findall(r'\d+',fw['version'])[:3])
     with ThreadPoolExecutor(8) as ex: L=list(ex.map(one,cat['plugins']))
     fails=sum((o.pop('_fail') for o in L),[])
+    # screens captured in the emulator, for plugins whose authors show none
+    for o in L:
+        if o['shots']: continue
+        for f in sorted(glob.glob(f"captures/{o['id']}-[0-9].webp")):
+            shutil.copy(f,f"{SITE}/shots/emu-{os.path.basename(f)}")
+            with Image.open(f) as im: o['shots'].append({'src':'shots/emu-'+os.path.basename(f),'w':im.width,'h':im.height,'emu':1})
     used={s['src'] for o in L for s in o['shots']}
     for f in os.listdir(SITE+'/shots'):
         if 'shots/'+f not in used and f.endswith('.webp'): os.remove(f'{SITE}/shots/{f}')
