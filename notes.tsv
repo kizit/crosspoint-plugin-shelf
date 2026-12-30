@@ -1,25 +1,25 @@
 almanac	stats	ok	Counts your reading time, streaks and progress, then shows them on the reader and on a web page. You link the web page by scanning a QR code, with no sign-up.	Wi-Fi and a phone for the web page	Tested by its author on an Xteink X3
 instapaper	articles	ok	Turns your saved Instapaper articles into EPUBs. An optional converter adds images, on-reader downloads and progress sync.	Instapaper account and access token; Cloudflare account for the optional converter	
 abs-sync	books	ok	Copies every compatible ebook from your Audiobookshelf server to the card, skipping books that haven't changed.	Your own Audiobookshelf server	Your password is stored as plain text on the card
-aveso3-studio	tools	other:AvesO3	Manages saved AO3 searches and makes small black and white fandom icons from your browser.	AvesO3 firmware	
+aveso3-studio	tools	other:AvesO3	Manages saved AO3 searches and makes small black and white fandom icons from your browser.	AvesO3 firmware	Its author says it’s for AvesO3 firmware only
 bookfusion	books	ok	Browse, search and download your BookFusion shelves on the reader after signing in once with a code.	BookFusion account	
 cp-orbit	books	ok	A full BookOrbit client: browse and download books, and sync progress, sessions, highlights, status and ratings.	Your own BookOrbit server	Its author has only confirmed it on a BOOX Picco
 bookorbit-sync	stats	ok	Sends each reading session to BookOrbit and syncs highlights both ways.	Your own BookOrbit server	The author warns of rough edges and limited testing
-bookshelf-sleepscreen	sleep	sized	Draws your last nine books on a shelf, with the latest one facing out. You can change the wallpaper behind them.	A browser for setup	
+bookshelf-sleepscreen	sleep	sized:528x792	Draws your last nine books on a shelf, with the latest one facing out. You can change the wallpaper behind them.	A browser for setup	Drawn at the X3’s size. CrossPoint shrinks it to fit other readers, with a border
 crossbag	articles	ok	Pulls your unread wallabag articles onto the reader as EPUBs, with a setup wizard.	wallabag account or server	
 crossnotes	tools	ok	Write a short note in your browser and read it on the reader, or turn a note or quote into a sleep screen.	A browser on the same Wi-Fi	Sleep images come in X3 and X4 sizes only
 mkp	books	ok	More than 3,200 free Czech ebooks from Prague's municipal library, with lists and on-reader search.	Nothing; no account	
 dayfold	articles	ok	Lists the newspaper editions on your Dayfold server and downloads the one you choose.	Your own Dayfold server	Made with the CrossSmudge firmware in mind
 dictionaries	tools	ok	Installs offline dictionaries, so you can press a word and see its meaning. About 20 languages, built from Wiktionary.	Nothing; no account	
-dot-calendar	sleep	sized	Shows your year, birthday year or whole life as dots, updated each time the reader sleeps. You can add a quote.	CrossPoint 2.1.0	Made for Xteink screens
-dropbox	books	other:CrossNext	Browse your Dropbox folders and download books from them.	CrossNext firmware and Dropbox app keys	Its author says it fails on standard CrossPoint
+dot-calendar	sleep	sized:480x800,528x792	Shows your year, birthday year or whole life as dots, updated each time the reader sleeps. You can add a quote.	CrossPoint 2.1.0	Made for Xteink screens. Its author tested it on an X4 Pro
+dropbox	books	other:CrossNext	Browse your Dropbox folders and download books from them.	CrossNext firmware and Dropbox app keys	Its author says standard CrossPoint isn’t supported yet
 eink-daily	sleep	sized	A new sleep screen every day, in Chinese: a Bible verse, a plant illustration and a QR code to a short video.	Wi-Fi	Lists several screen sizes, but only the X4 has been tested
 einktools-wallpapers	sleep	sized	Sixty public-domain artworks, from animals to Japanese prints, prepared for four shades of grey.	Nothing; no account	Images are cut for X3 and X4 screens
 fb2-to-epub	tools	ok	Converts FB2 books to EPUB in your browser, including books already on the reader.	A browser on the same Wi-Fi	
 fireside-folio	books	ok	Free public-domain books, picture books, comics and magazines, downloaded on the reader.	Nothing; no account	Pictures are sized for 480×800 screens
 fonts	tools	ok	Preview and install ready-made reading fonts, then switch to one straight away.	A browser for previews	
 found-objects	extras	newer	Eleven home screens drawn as real things, including a mixtape, a metro map and a boarding pass.	CrossPoint newer than 2.1.0	Needs the Home Launcher setting added after 2.1.0
-google-drive	books	other:CrossNext	Browse your Google Drive folders and download books, with QR code sign-in.	CrossNext firmware and a Google account	Its author says it fails on standard CrossPoint
+google-drive	books	other:CrossNext	Browse your Google Drive folders and download books, with QR code sign-in.	CrossNext firmware and a Google account	Its author says standard CrossPoint isn’t supported yet
 grimmory-shelf-sync	books	ok	Keeps a folder on the reader matched to one Grimmory shelf, adding new books and deleting ones you take off it.	Your own Grimmory server	Deletes books it downloaded; back up the card first
 hackernews	articles	ok	Browse and search Hacker News on the reader, and save linked articles as plain text.	Nothing; no account	
 heise	articles	ok	News from the German tech publisher heise online, saved as clean text without ads.	Nothing; no account	
@@ -31,12 +31,12 @@ lights-out	sleep	sized	Ten bold black and white sleep screens, including a casse
 lingoblend	books	ok	Downloads your blended-language books from LingoBlend and sends clipped words back to your word list.	Free LingoBlend account	
 lingoblend-dict	tools	ok	The matching dictionary for LingoBlend books. Look up a word to see the one it replaced.	LingoBlend account for your own books	
 litres	books	ok	See and download the books in your Litres account.	Litres account	
-localsend	tools	other:Razor-Crest	Receives books and images over Wi-Fi from the LocalSend app.	Razor-Crest firmware	Cannot receive files on standard CrossPoint yet
+localsend	tools	other:Razor-Crest	Receives books and images over Wi-Fi from the LocalSend app.	Razor-Crest firmware	Its author says standard CrossPoint can’t receive files with it yet
 mec-livros	books	ok	Search, borrow and download from Brazil's MEC Livros digital library, in Portuguese.	MEC Livros sign-in to borrow	Built around the Xteink X4
 miniflux	articles	ok	Turns unread Miniflux feeds into a daily digest or single articles, and marks them read when you finish.	Miniflux and a small bridge you run yourself	
 monthwallpaper	sleep	ok	A month calendar on the sleep screen, refreshed every time the reader sleeps.	Wi-Fi	Set the width and height to match your reader
 nidhibooks	books	ok	Browse and download EPUBs from your NidhiBooks shelf, a service that converts PDFs to EPUB.	Free NidhiBooks account with Google sign-in	
-nookly	books	other:CrossInk	Browse, search and download your Nookly library.	Nookly account and CrossInk 2.0 or newer	
+nookly	books	other:CrossInk	Browse, search and download your Nookly library.	Nookly account and CrossInk 2.0 or newer	Its author says it needs CrossInk 2.0 or newer
 pluginhub	tools	ok	The plugin store itself. Finds, installs, updates and removes all the others.	Wi-Fi	
 pomodoro	tools	ok	A focus timer: 25 minutes on, 5 off, with longer breaks. It runs in your browser, not on the reader.	A browser tab left open	
 protected-content	books	unclear	Fetches protected ebooks from an online provider. It publishes very little information about itself.	Not documented	No public project page to check
@@ -47,23 +47,23 @@ reading-stats	stats	ok	Fully private reading stats, worked out from the log alre
 readwise-reader	books	ok	Lists the EPUBs in your Readwise Reader library by location and downloads the originals.	Readwise account and access token	
 seekquel	stats	ok	Logs your reading time and how far you got in Seekquel.	Seekquel account	
 send2ereader	tools	ok	Shows a QR code and short code. Upload books from your phone and they download to the reader.	A phone or computer; no account	
-sleep-dashboard	sleep	sized	Weather, calendar, current book and reading streak on one sleep screen.	A small server you run yourself, such as with Docker	Its layouts are for X3 and X4 screens
+sleep-dashboard	sleep	sized:480x800,528x792	Weather, calendar, current book and reading streak on one sleep screen.	A small server you run yourself, such as with Docker	Its layouts are for X3 and X4 screens
 sleep-vignette	sleep	sized	Darkens or lightens the edges of your sleep wallpapers, with a live preview.	A browser on the same Wi-Fi	Only knows the X3 and X4 screen sizes
-sleep-vignette-auto	sleep	sized	Applies Sleep Vignette to new wallpapers automatically.	The Sleep Vignette plugin	Only knows the X3 and X4 screen sizes
+sleep-vignette-auto	sleep	sized:480x800,528x792	Applies Sleep Vignette to new wallpapers automatically.	The Sleep Vignette plugin	Only knows the X3 and X4 screen sizes
 smoke-break	extras	ok	Cuts a book into five-minute pieces, packed in twenties like cigarettes. Your original book isn't changed.	A browser for converting	
 organize-by-author	tools	ok	Sorts a folder of EPUBs into a subfolder for each author.	A browser on the same Wi-Fi	Moves files on your card
 sponsr	articles	ok	Download posts from your Sponsr subscriptions as EPUBs.	Sponsr and Cloudflare accounts, and a computer	
-squigdle	sleep	sized	A new doodle on the sleep screen each time, from a daily drawing game.	Wi-Fi	Made for X3 and X4 screens
+squigdle	sleep	sized:480x800,528x792	A new doodle on the sleep screen each time, from a daily drawing game.	Wi-Fi	Made for X3 and X4 screens
 stats-sleeper	stats	unclear	Adds yearly goal, streak and book progress to your sleep screen.	A CrossPoint Sync server with this feature	Early version that may need development firmware
 storygraph-sync	stats	ok	Keeps The StoryGraph up to date with progress, reading time, finish dates and highlights.	StoryGraph account and a browser	Uses your StoryGraph sign-in cookies
-tesserae	sleep	sized	Shows a dashboard from your Tesserae server when the reader sleeps.	Your own Tesserae server	
+tesserae	sleep	sized:480x800,528x792	Shows a dashboard from your Tesserae server when the reader sleeps.	Your own Tesserae server	Offers X3 and X4 screen sizes
 to-do-list	tools	sized	Send a to-do list from your phone. It's saved as a note and drawn on the sleep screen.	A phone or computer	Draws for X3 and X4 screens
 train-tracks-puzzle	extras	newer	A logic puzzle where you lay track between stations. Three levels with 10,000 puzzles each, all offline.	Touch screen and a newer CrossPoint build	Its author has played it on an EEGO A4 with a build newer than 2.1.0
 tsume-sleep	sleep	sized	Random shogi puzzles on the sleep screen, with the answer printed upside down.	A browser for setup	Has sizes for the X3, X4 family, EEGO A4 and Metalio 4 Plus
 vocabulary-highlights	stats	ok	Review the words you looked up and the passages you highlighted, in your browser.	A browser on the same Wi-Fi	The on-reader viewer needs different firmware
 wallabag	articles	ok	Browse, search and download wallabag articles as EPUBs.	wallabag server or paid account	
-wallpapers	sleep	sized	Browse the ReadMe.club gallery and save wallpapers for the sleep screen.	Wi-Fi	Previews and grid view need different firmware
-weather	sleep	sized	Current weather, the next few hours and a three-day forecast on the sleep screen.	Wi-Fi	Pick the layout that matches your reader
+wallpapers	sleep	sized:480x800,528x792	Browse the ReadMe.club gallery and save wallpapers for the sleep screen.	Wi-Fi	Has lists for the X3, X4 family, Picco and Sticky. Previews and grid view need different firmware
+weather	sleep	sized:480x800	Current weather, the next few hours and a three-day forecast on the sleep screen.	Wi-Fi	Its example pictures are 480×800, so expect a border or slight scaling on other sizes
 webnovel	books	ok	Download web novels from Royal Road, Scribble Hub and AO3, then add only the new chapters later.	Wi-Fi	Images are shrunk for the X4 screen
 webdav	books	ok	Browse and download books from Nextcloud, Koofr or any other WebDAV folder.	A WebDAV server or account	
 wikipedia	articles	ok	Turns Wikipedia articles into EPUBs from your phone, one at a time or in batches.	A browser on the same Wi-Fi	

@@ -140,13 +140,14 @@ if __name__=='__main__':
     out=[]
     for o in L:
         r=list(N.get(o['id'],[o['id'],'new','unclear',o['description'],'','New in the catalog. This is its own description']))
-        r[2],_,only=r[2].partition(':')   # 'other:CrossNext' names the firmware it needs
+        r[2],_,extra=r[2].partition(':')   # 'other:CrossNext' names the firmware it needs; 'sized:480x800,528x792' the screens it is drawn for
+        only=extra if r[2]=='other' else ''
         miss=set(filter(None,(o['compat'].get('requires') or '').split(',')))-(fw['caps'] or set())
         if fw['caps'] and miss: r[2]='other'
         elif r[2]=='newer' and ver>CHECKED_AGAINST: r[2]='unclear'
         t=o['notes_text']+json.dumps(o['ui'] or '')
         o['named']=[x['id'] for x in R if re.search(x['match'],t,re.I if x['match'].islower() else 0)]
-        o['sizes']=sorted({f'{min(a,b)}x{max(a,b)}' for a,b in ((int(a),int(b)) for a,b in re.findall(r'\b(\d{3,4}) ?[x×*] ?(\d{3,4})\b',t))})
+        o['sizes']=sorted({f'{min(a,b)}x{max(a,b)}' for a,b in ((int(a),int(b)) for a,b in re.findall(r'\b(\d{3,4}) ?[x×*] ?(\d{3,4})\b',t))}|set(extra.split(',') if r[2]=='sized' and extra else ()))
         out.append({k:o.get(k) for k in keep}|dict(cat=r[1],fit=r[2],only=only,about=r[3],needs=r[4],fitnote=r[5]))
         if o['id'] not in N: print('no notes yet:',o['id'],'-',o['description'])
     js=lambda x:json.dumps(x,ensure_ascii=False).replace('<','\\u003c').replace('\u2028','').replace('\u2029','')

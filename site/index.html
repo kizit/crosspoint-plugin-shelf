@@ -49,7 +49,7 @@ nav a{color:inherit;text-decoration:none;padding:13px 16px;font-weight:600;borde
 .shots .ui{width:min(262px,80vw);height:364px;max-height:100%;font-size:17px;padding:18px 14px;margin:auto}.shots .ui b{font-size:20px;padding-bottom:10px;margin-bottom:10px}.shots .ui span{padding:5px 8px}
 #readers{padding-block:32px 56px;display:grid;gap:22px}#readers h2{font-size:clamp(26px,4vw,36px)}#readers p{max-width:68ch}
 table{border-collapse:collapse;width:100%;background:var(--panel);font-variant-numeric:tabular-nums}th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:14px;color:var(--soft);font-weight:500}tbody th{font-weight:600}tr.me{outline:3px solid var(--blue);outline-offset:-3px}
-td small,th small{display:block;font-size:13px;font-weight:400;color:var(--soft);max-width:34ch}
+td:last-child{white-space:pre-line}td small,th small{display:block;font-size:13px;font-weight:400;color:var(--soft);max-width:34ch}
 #tools{padding-block:20px 8px;display:grid;gap:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #q{flex:1 1 240px;font-size:16px;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
@@ -133,8 +133,8 @@ footer h2{font-size:20px;margin-bottom:8px}footer p{font-size:15px;max-width:60c
   <ul id="grid"></ul>
   <p id="none" hidden>No plugins match. Try a shorter search or another category.</p></section>
 <section id="readers" hidden><h2>Readers that run CrossPoint</h2>
-<p>These have a download in the latest CrossPoint release, <a id="fw"></a>. Plugin counts leave out any that need other firmware or a touch screen the reader lacks, and any with a screen size to check or unclear documentation.</p>
-<table class="stack"><thead><tr><th>Reader</th><th>Screen</th><th>Touch</th><th>Light</th><th>Tilt sensor</th><th>Clock chip</th><th>USB drive</th><th>Plugins that should work</th></tr></thead><tbody id="rt"></tbody></table>
+<p>These have a download in the latest CrossPoint release, <a id="fw"></a>. The plugin counts are estimates from each plugin’s documentation, not tests. “Unsure” means the screen size or documentation leaves room for doubt. “Needs something else” means the author asks for other firmware, a newer CrossPoint or a touch screen. If one interests you, check its GitHub page and decide for yourself.</p>
+<table class="stack"><thead><tr><th>Reader</th><th>Screen</th><th>Touch</th><th>Light</th><th>Tilt sensor</th><th>Clock chip</th><th>USB drive</th><th>Plugins</th></tr></thead><tbody id="rt"></tbody></table>
 <p>A clock chip keeps time while the reader is off, which some reading-stats plugins rely on. USB drive mode lets a computer open the reader’s card over a cable. CrossPoint’s own <a href="https://crosspointreader.com/devices">devices page</a> has prices and where to buy, plus readers with early or partial support such as the M5Paper v1.1, T5 S3 Pro Lite and Metalio 4 Plus.</p>
 </section></main>
 <footer><div class="wrap">
@@ -152,7 +152,7 @@ const $=i=>document.getElementById(i), P=window.PLUGINS;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CAT={books:'Get books',articles:'News and articles',stats:'Stats and sync',sleep:'Sleep screens',tools:'Tools',extras:'Games and extras',new:'New'};
 const R=window.READERS.filter(r=>r.supported),FW=window.FIRMWARE.version;
-const YES='<path d="M4 9.5l3.5 3.5L14 5.5"/>',NO='<path d="M5 5l8 8M13 5l-8 8"/>',ASK='<path d="M9 4v6M9 13v.5"/>',UP='<path d="M9 14V4M5 8l4-4 4 4"/>';
+const YES='<path d="M4 9.5l3.5 3.5L14 5.5"/>',ASK='<path d="M9 4v6M9 13v.5"/>',UP='<path d="M9 14V4M5 8l4-4 4 4"/>';
 // A missing picture usually means the browser kept an older plugins.js: fetch the current one and reload, once a minute at most.
 // If it is still missing after that, show the plugin without it.
 let fresh;
@@ -164,7 +164,7 @@ const refresh=src=>fresh??=(async()=>{try{
 addEventListener('error',async e=>{const src=e.target?.tagName==='IMG'&&e.target.getAttribute('src');if(!src||await refresh(src))return;
   const p=P.find(p=>p.shots.some(s=>s.src===src));if(!p)return;
   p.shots=p.shots.filter(s=>s.src!==src);draw();if(location.hash.slice(1)===p.id){if($('big').open)$('big').close();show()}},true);
-const FIT={ok:(p,r)=>r&&[`Should work on the ${r.name}`,YES],sized:(p,r)=>r&&[`May not fit the ${r.name} screen`,ASK],unclear:(p,r)=>r&&[`Not clear if it works on the ${r.name}`,ASK],touch:(p,r)=>[`Won’t work: the ${r.name} has no touch screen`,NO],newer:()=>['Needs a CrossPoint version newer than 2.1.0',UP],other:p=>[p.only?`Only works with ${p.only} firmware, not CrossPoint`:'Doesn’t work with standard CrossPoint',NO]};
+const FIT={ok:(p,r)=>r&&[`Should work on the ${r.name}`,YES],sized:(p,r)=>r&&[`Not made for the ${r.name} screen size, but may still work`,ASK],unclear:(p,r)=>r&&[`Not clear if it works on the ${r.name}`,ASK],touch:(p,r)=>[`Needs a touch screen, which the ${r.name} doesn’t have`,ASK],newer:()=>['Needs a CrossPoint version newer than 2.1.0',UP],other:p=>[p.only?`Made for ${p.only} firmware`:'Needs a feature standard CrossPoint doesn’t have yet',ASK]};
 const TOUCH=['train-tracks-puzzle'];
 let me='';try{me=localStorage.getItem('reader')||''}catch{}
 const get=i=>R.find(r=>r.id===i);if(!get(me))me='';
@@ -227,8 +227,9 @@ $('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;c
 $('reader').innerHTML='<option value="">Choose your reader</option>'+R.map(r=>`<option value="${E(r.id)}">${E(r.name)}</option>`).join('');$('reader').value=me;
 $('fw').textContent=FW+' ('+day(window.FIRMWARE.date)+')';$('fw').href=window.FIRMWARE.url;
 const yes=x=>x==null?'Not listed':x?'Yes':'No';
-const table=()=>{$('rt').innerHTML=R.map(r=>`<tr class="${r.id===me?'me':''}"><th scope="row">${E(r.name)}${r.note?`<small>${E(r.note)}</small>`:''}</th>${[['Screen',[r.size,r.w?r.w+'×'+r.h:''].filter(Boolean).join(', ')||'Not listed'],['Touch',yes(r.touch)],['Light',r.light==null?'Not listed':r.light||'No'],['Tilt sensor',yes(r.tilt)],['Clock chip',yes(r.clock)],['USB drive',yes(r.usb)],['Should work',P.filter(p=>judge(p,r)==='ok').length+' of '+P.length]].map(([l,v])=>`<td data-l="${l}">${E(v)}</td>`).join('')}</tr>`).join('')};
-const fits=()=>{const r=get(me),v=$('fit').value;$('fit').hidden=!r;$('fit').innerHTML=r?`<option value="">All plugins</option><option value="ok">Should work on the ${E(r.name)}</option><option value="nono">Hide ones that won’t work</option>`:'<option value=""></option>';$('fit').value=r?v:''};fits();
+const tally=r=>{const n=[0,0,0];P.forEach(p=>{const j=judge(p,r);n[j==='ok'?0:j==='sized'||j==='unclear'?1:2]++});return `${n[0]} should work\n${n[1]} unsure\n${n[2]} need something else`};
+const table=()=>{$('rt').innerHTML=R.map(r=>`<tr class="${r.id===me?'me':''}"><th scope="row">${E(r.name)}${r.note?`<small>${E(r.note)}</small>`:''}</th>${[['Screen',[r.size,r.w?r.w+'×'+r.h:''].filter(Boolean).join(', ')||'Not listed'],['Touch',yes(r.touch)],['Light',r.light==null?'Not listed':r.light||'No'],['Tilt sensor',yes(r.tilt)],['Clock chip',yes(r.clock)],['USB drive',yes(r.usb)],['Plugins',tally(r)]].map(([l,v])=>`<td data-l="${l}">${E(v)}</td>`).join('')}</tr>`).join('')};
+const fits=()=>{const r=get(me),v=$('fit').value;$('fit').hidden=!r;$('fit').innerHTML=r?`<option value="">All plugins</option><option value="ok">Should work on the ${E(r.name)}</option><option value="nono">Should work or unsure</option>`:'<option value=""></option>';$('fit').value=r?v:''};fits();
 $('reader').onchange=()=>{me=$('reader').value;fits();try{localStorage.setItem('reader',me)}catch{}draw();table()};table();
 $('q').oninput=$('fit').onchange=$('sort').onchange=draw;
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id};
