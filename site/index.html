@@ -153,6 +153,17 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CAT={books:'Get books',articles:'News and articles',stats:'Stats and sync',sleep:'Sleep screens',tools:'Tools',extras:'Games and extras',new:'New'};
 const R=window.READERS.filter(r=>r.supported),FW=window.FIRMWARE.version;
 const YES='<path d="M4 9.5l3.5 3.5L14 5.5"/>',NO='<path d="M5 5l8 8M13 5l-8 8"/>',ASK='<path d="M9 4v6M9 13v.5"/>',UP='<path d="M9 14V4M5 8l4-4 4 4"/>';
+// A missing picture usually means the browser kept an older plugins.js: fetch the current one and reload, once a minute at most.
+// If it is still missing after that, show the plugin without it.
+let fresh;
+const refresh=src=>fresh??=(async()=>{try{
+  if(Date.now()-(+sessionStorage.getItem('refreshed')||0)<6e4)return false;
+  sessionStorage.setItem('refreshed',Date.now());
+  const t=await fetch('plugins.js',{cache:'reload'});if(!t.ok||(await t.text()).includes(src))return false;
+  location.reload();return true}catch{return false}})();
+addEventListener('error',async e=>{const src=e.target?.tagName==='IMG'&&e.target.getAttribute('src');if(!src||await refresh(src))return;
+  const p=P.find(p=>p.shots.some(s=>s.src===src));if(!p)return;
+  p.shots=p.shots.filter(s=>s.src!==src);draw();if(location.hash.slice(1)===p.id){if($('big').open)$('big').close();show()}},true);
 const FIT={ok:(p,r)=>r&&[`Should work on the ${r.name}`,YES],sized:(p,r)=>r&&[`May not fit the ${r.name} screen`,ASK],unclear:(p,r)=>r&&[`Not clear if it works on the ${r.name}`,ASK],touch:(p,r)=>[`Won’t work: the ${r.name} has no touch screen`,NO],newer:()=>['Needs a CrossPoint version newer than 2.1.0',UP],other:p=>[p.only?`Only works with ${p.only} firmware, not CrossPoint`:'Doesn’t work with standard CrossPoint',NO]};
 const TOUCH=['train-tracks-puzzle'];
 let me='';try{me=localStorage.getItem('reader')||''}catch{}
