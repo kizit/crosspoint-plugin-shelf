@@ -16,3 +16,7 @@ To view it locally, open `site/index.html`.
 ## Mistakes, removals and credits
 
 Open an issue to report a mistake or ask for something to be removed. This is an independent fan project, not affiliated with CrossPoint, the plugin authors or any reader maker. Screenshots belong to each plugin's author. The fonts in `site/fonts/` are Instrument Sans and Literata, under the SIL Open Font License.
+
+## License
+
+The code, summaries and notes in this repository are under the [MIT License](LICENSE). It doesn't cover plugin authors' screenshots, the screens in `captures/` (which show other people's plugins and content), or the fonts, which have their own license.
