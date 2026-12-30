@@ -43,14 +43,14 @@ def image_urls(md, raw, folder):
     return out
 
 def shot(name,url):
-    key=hashlib.sha1(url.encode()).hexdigest()[:10]; f=f'{name}-{key}.webp'; p=f'{SITE}/shots/{f}'
+    key=hashlib.sha1(url.encode()).hexdigest()[:10]; f=f'{name}-{key}-l.webp'; p=f'{SITE}/shots/{f}'
     if not os.path.exists(p):
         im=Image.open(io.BytesIO(get(url))); im.seek(0); im=ImageOps.exif_transpose(im)
         w,h=im.size
         if min(w,h)<150 or max(w,h)/min(w,h)>5: return None
         if im.mode in('RGBA','LA','P'):
             im=im.convert('RGBA'); bg=Image.new('RGBA',im.size,'white'); bg.alpha_composite(im); im=bg
-        im=im.convert('RGB'); im.thumbnail((1000,1000)); im.save(p,'WEBP',quality=80)
+        im=im.convert('RGB'); im.thumbnail((1800,1800)); im.save(p,'WEBP',quality=80)
     w,h=Image.open(p).size
     return {'src':'shots/'+f,'w':w,'h':h}
 
