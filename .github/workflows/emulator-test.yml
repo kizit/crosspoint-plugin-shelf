@@ -4,13 +4,16 @@ permissions: {contents: read}
 jobs:
   shot:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {name: fat32-x4c, bits: 32, mb: 35, board: x4c}
-          - {name: fat16-x4c, bits: 16, mb: 8, board: x4c}
+        ids:
+          - 'instapaper:2 mkp:1 hackernews:2 miniflux:1 send2ereader:1'
+          - 'abs-sync:1 dayfold:1 heise:2 nidhibooks:1 tesserae:1'
+          - 'bookfusion:1 dictionaries:1 lingoblend:1 pluginhub:1 wallabag:1'
+          - 'bookorbit-sync:1 einktools-wallpapers:2 lingoblend-dict:1 readest:1 wallpapers:2'
+          - 'crossbag:1 fireside-folio:2 litres:1 readwise-reader:2 webdav:1'
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq dosfstools mtools libsdl2-2.0-0 libslirp0 libpixman-1-0 libgcrypt20 libpng16-16 libglib2.0-0
@@ -20,18 +23,18 @@ jobs:
           V=0.12.2
           gh release download $V -R serialx/eink-qemu -p "eink-qemu-cli-$V-x86_64-unknown-linux-gnu.tar.xz" -p "eink-qemu-xtensa-softmmu-$V-x86_64-linux-gnu.tar.xz" -p "*checksum.sha256"
           sha256sum -c --ignore-missing *checksum.sha256
-          mkdir emu; for f in *.tar.xz; do tar xf $f -C emu; done; find emu -maxdepth 3 | head -20
-          gh release download 2.1.0 -R crosspoint-reader/crosspoint-reader -p "crosspoint-2.1.0-${{ matrix.board }}.bin"
-      - run: python3 card.py hackernews ${{ matrix.bits }} ${{ matrix.mb }} sd.img && ls -la sd.img
+          mkdir emu; for f in *.tar.xz; do tar xf $f -C emu; done
+          gh release download 2.1.0 -R crosspoint-reader/crosspoint-reader -p crosspoint-2.1.0-x4c.bin
       - name: Drive the reader
         run: |
-          B=$(find emu -name eink-qemu -type f | head -1); chmod +x $B
-          $B run crosspoint-2.1.0-${{ matrix.board }}.bin --sd sd.img --wifi --turbo --out out --timeout 45 \
-            ready:120 shot:1-home press:down wait-screen press:down wait-screen shot:2-plugins-selected \
-            press:confirm wait-screen wait-quiet:3 shot:3-plugins press:confirm wait-screen wait-quiet:8 shot:4-open \
-            press:confirm wait-screen wait-quiet:15 shot:5-list press:confirm wait-screen wait-quiet:15 shot:6-next
-      - if: always()
-        run: tail -60 out/log.txt; ls out/shots
+          B=$(find emu -name eink-qemu -type f | head -1); chmod +x $B; mkdir -p keep
+          one() { id=${1%:*}; n=${1#*:}; python3 card.py $id $id.img || return 0
+            S="press:confirm wait-screen wait-quiet:12 shot:1"; [ $n = 2 ] && S="press:confirm wait-screen wait-quiet:4 shot:1 press:confirm wait-screen wait-quiet:15 shot:2"
+            timeout 200 $B run crosspoint-2.1.0-x4c.bin --sd $id.img --wifi --turbo --out out-$id --timeout 45 ready:120 press:down wait-screen press:down wait-screen press:confirm wait-screen wait-quiet:3 $S > $id.jsonl 2>$id.err
+            echo "$id exit $?"; for f in out-$id/shots/*.png; do [ -f $f ] && cp $f keep/$id-$(basename $f); done; grep -E 'ERR' out-$id/log.txt | tail -8 > keep/$id.txt; }
+          export -f one; export B
+          echo "${{ matrix.ids }}" | tr ' ' '\n' | xargs -P 2 -I{} bash -c 'one {}'
+          ls keep
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: '${{ matrix.name }}', path: out/, if-no-files-found: warn}
+        with: {name: 'batch-${{ strategy.job-index }}', path: keep/}
